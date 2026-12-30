@@ -29,8 +29,6 @@ body{
     color:#29233a;
 }
 
-/* TOP */
-
 .topbar{
     height:58px;
     background:white;
@@ -69,8 +67,6 @@ body{
     transition:width .5s cubic-bezier(.2,.8,.2,1);
 }
 
-/* PAGE */
-
 .page{
     height:calc(100vh - 58px);
     height:calc(100dvh - 58px);
@@ -94,8 +90,6 @@ body{
     overflow:hidden;
 }
 
-/* IMAGES */
-
 .meal-image{
     width:100%;
     max-width:100%;
@@ -105,8 +99,6 @@ body{
     user-select:none;
     -webkit-user-drag:none;
 }
-
-/* TEXT */
 
 .instruction{
     text-align:center;
@@ -148,8 +140,6 @@ body{
     margin:7px 0;
 }
 
-/* BUTTONS */
-
 .continue-button{
     border:none;
     background:#6c3fc5;
@@ -171,21 +161,10 @@ body{
     font-size:15px;
 }
 
-.hint-button{
-    border:1px solid #b9cef5;
-    background:white;
-    color:#6c3fc5;
-    padding:10px 18px;
-    border-radius:8px;
-    font-size:14px;
-}
-
 button{
     font-family:Arial,sans-serif;
     cursor:pointer;
 }
-
-/* FOOD POOL */
 
 .food-pool{
     min-height:55px;
@@ -220,8 +199,6 @@ button{
 .food.dragging{
     opacity:.45;
 }
-
-/* CATEGORIES */
 
 .categories{
     display:grid;
@@ -269,8 +246,6 @@ button{
     cursor:grab;
 }
 
-/* TOUCH DRAG */
-
 .touch-clone{
     position:fixed;
     z-index:999999;
@@ -278,8 +253,6 @@ button{
     opacity:.85;
     transform:scale(1.03);
 }
-
-/* FEEDBACK */
 
 .feedback{
     display:none;
@@ -312,24 +285,6 @@ button{
     color:#862e2e;
 }
 
-/* HINT */
-
-.hint{
-    display:none;
-    text-align:center;
-    max-width:600px;
-    margin:6px auto 0;
-    padding:7px 12px;
-    border-radius:8px;
-    background:#eef4ff;
-    border:1px solid #b8cef4;
-    color:#315c9e;
-    font-size:13px;
-    flex-shrink:0;
-}
-
-/* CONTROLS */
-
 .controls{
     height:52px;
     flex-shrink:0;
@@ -348,8 +303,6 @@ button{
     50%{transform:scale(1.025)}
     100%{transform:scale(1)}
 }
-
-/* COMPLETE */
 
 .complete{
     display:none;
@@ -374,7 +327,11 @@ button{
     color:#6c3fc5;
 }
 
-/* MOBILE */
+.complete-box button{
+    display:block;
+    width:100%;
+    margin-top:10px;
+}
 
 @media(max-width:650px){
 
@@ -491,98 +448,6 @@ button{
         font-size:14px;
         line-height:1.15;
     }
-
-    .hint{
-        margin-top:4px;
-        padding:6px 8px;
-        font-size:13px;
-        line-height:1.15;
-    }
-
-    .controls{
-        height:50px;
-        gap:6px;
-    }
-
-    .check{
-        min-width:125px;
-        min-height:44px;
-        padding:8px 20px;
-        font-size:16px;
-    }
-
-    .hint-button{
-        min-width:70px;
-        min-height:44px;
-        padding:8px 13px;
-        font-size:15px;
-    }
-}
-
-/* SMALL PHONES */
-
-@media(max-width:650px) and (max-height:700px){
-
-    .meal-image{
-        height:clamp(75px,17vh,125px);
-    }
-
-    .card{
-        padding:5px;
-    }
-
-    .instruction{
-        font-size:14px;
-        margin:2px 0 4px;
-    }
-
-    .food-pool{
-        min-height:48px;
-        gap:4px;
-    }
-
-    .food{
-        min-height:43px;
-        font-size:14px;
-        padding:6px 7px;
-    }
-
-    .category{
-        padding:4px 3px;
-    }
-
-    .category h2{
-        font-size:13px;
-        margin:2px 0 4px;
-    }
-
-    .category .food{
-        min-height:40px;
-        font-size:13px;
-        padding:5px 4px;
-    }
-
-    .feedback,
-    .hint{
-        padding:5px 6px;
-        font-size:12px;
-    }
-
-    .controls{
-        height:46px;
-    }
-
-    .check,
-    .hint-button{
-        min-height:40px;
-    }
-}
-
-@media(hover:none) and (pointer:coarse){
-
-    .food{
-        -webkit-tap-highlight-color:transparent;
-    }
 }
 </style>
 </head>
@@ -602,7 +467,6 @@ Back
 </div>
 
 </header>
-
 
 <main class="page" id="lesson">
 
@@ -626,7 +490,6 @@ Let's get started.
 
 </div>
 
-
 <img
 class="meal-image"
 id="mealImage"
@@ -635,7 +498,6 @@ alt="Lesson"
 style="display:none;"
 >
 
-
 <div
 class="instruction"
 style="display:none;"
@@ -643,13 +505,11 @@ style="display:none;"
 Drag the foods into the correct group.
 </div>
 
-
 <div
 class="food-pool"
 id="foodPool"
 style="display:none;"
 ></div>
-
 
 <div
 class="categories"
@@ -670,7 +530,6 @@ id="lowItems"
 
 </div>
 
-
 <div
 class="category"
 data-category="high"
@@ -687,20 +546,12 @@ id="highItems"
 
 </div>
 
-
 <div
 class="feedback"
 id="feedback"
 ></div>
 
-
-<div
-class="hint"
-id="hint"
-></div>
-
 </div>
-
 
 <div class="controls">
 
@@ -719,18 +570,9 @@ style="display:none;"
 Check
 </button>
 
-<button
-class="hint-button"
-id="hintButton"
-style="display:none;"
->
-Hint
-</button>
-
 </div>
 
 </main>
-
 
 <section
 class="complete"
@@ -739,28 +581,31 @@ id="complete"
 
 <div class="complete-box">
 
-<h1>Lesson complete</h1>
+<h1>Lesson complete!</h1>
 
 <p>
-You can now start spotting foods that contain
-more carbohydrate.
+Well done! You've completed Carb Counting 1.
 </p>
 
 <p>
-Next you'll learn how to use food labels
-and weighing to work out carbohydrate amounts.
+You're ready to move on to the next lesson.
 </p>
+
+<button class="continue-button" onclick="window.location.href='carbcounting2.html'">
+Next lesson
+</button>
+
+<button class="continue-button" onclick="window.location.href='index.html'">
+Back to home
+</button>
 
 </div>
 
 </section>
 
-
 <script>
 
 const meals=[
-
-/* SLIDE 1 — INTRODUCTION */
 
 {
 type:"intro",
@@ -772,8 +617,6 @@ text:[
 ]
 },
 
-/* SLIDE 2 — INTRODUCTION */
-
 {
 type:"intro",
 title:"Carbohydrates",
@@ -784,8 +627,6 @@ text:[
 ]
 },
 
-/* SLIDE 3 — FOOD QUESTION */
-
 {
 image:"carbcount1/1.jpg",
 
@@ -794,16 +635,8 @@ foods:[
 {name:"Cheese",category:"low"},
 {name:"Milk",category:"high"},
 {name:"Toast",category:"high"}
-],
-
-hints:[
-"Think about which foods are more like bread or other carbohydrate foods.",
-"Toast is made from bread. Milk also contains carbohydrate.",
-"Egg and cheese are the two foods in this activity with little or no carbohydrate."
 ]
 },
-
-/* SLIDE 4 — FOOD QUESTION */
 
 {
 image:"carbcount1/2.jpg",
@@ -813,16 +646,8 @@ foods:[
 {name:"Cheese",category:"low"},
 {name:"Crisps",category:"high"},
 {name:"Sandwich",category:"high"}
-],
-
-hints:[
-"Think about what crisps and sandwiches are made from.",
-"Crisps are made from potatoes. A sandwich contains bread.",
-"Cucumber and cheese are the two foods with little or no carbohydrate in this activity."
 ]
 },
-
-/* SLIDE 5 — SANDWICH QUESTION */
 
 {
 image:"carbcount1/3.jpg",
@@ -831,16 +656,8 @@ foods:[
 {name:"Bread",category:"high"},
 {name:"Cheese",category:"low"},
 {name:"Ham",category:"low"}
-],
-
-hints:[
-"Think about which part of the sandwich is made from a carbohydrate food.",
-"Bread contains carbohydrate, while cheese and ham have little or no carbohydrate.",
-"Bread is the food in this sandwich with the most carbohydrate."
 ]
 },
-
-/* FINAL FOOD QUESTION */
 
 {
 image:"carbcount1/4.jpg",
@@ -850,33 +667,21 @@ foods:[
 {name:"Chicken",category:"low"},
 {name:"Broccoli",category:"low"},
 {name:"Yogurt pot",category:"high"}
-],
-
-hints:[
-"Think about which foods contain carbohydrate.",
-"Rice contains lots of carbohydrate. A yogurt pot also contains carbohydrate.",
-"Chicken and broccoli are the foods with little or no carbohydrate in this activity."
 ]
 }
 
 ];
 
-
 let currentMeal=0;
 let draggedFood=null;
-let hintNumber=0;
 let locked=false;
 
 let touchClone=null;
 let touchFood=null;
 
-
-/* LOAD */
-
 function loadMeal(){
 
 locked=false;
-hintNumber=0;
 
 const meal=meals[currentMeal];
 
@@ -898,29 +703,18 @@ document.querySelector(".categories");
 const checkButton=
 document.getElementById("checkButton");
 
-const hintButton=
-document.getElementById("hintButton");
-
 const continueButton=
 document.getElementById("continueButton");
 
 const feedback=
 document.getElementById("feedback");
 
-const hint=
-document.getElementById("hint");
-
-
 feedback.className="feedback";
 feedback.textContent="";
-
-hint.style.display="none";
-hint.textContent="";
 
 foodPool.innerHTML="";
 document.getElementById("lowItems").innerHTML="";
 document.getElementById("highItems").innerHTML="";
-
 
 if(meal.type==="intro"){
 
@@ -938,18 +732,13 @@ foodPool.style.display="none";
 categories.style.display="none";
 
 feedback.style.display="none";
-hint.style.display="none";
-
 checkButton.style.display="none";
-hintButton.style.display="none";
-
 continueButton.style.display="inline-block";
 
 updateProgress();
 
 return;
 }
-
 
 introContent.style.display="none";
 
@@ -961,9 +750,7 @@ foodPool.style.display="flex";
 categories.style.display="grid";
 
 checkButton.style.display="inline-block";
-hintButton.style.display="inline-block";
 continueButton.style.display="none";
-
 
 const foods=[...meal.foods].sort(
 ()=>Math.random()-.5
@@ -973,13 +760,9 @@ foods.forEach(food=>{
 createFood(food);
 });
 
-
 updateProgress();
 
 }
-
-
-/* CREATE FOOD */
 
 function createFood(food){
 
@@ -989,9 +772,6 @@ element.className="food";
 element.textContent=food.name;
 element.draggable=true;
 element.dataset.category=food.category;
-
-
-/* PC DRAG */
 
 element.addEventListener("dragstart",function(){
 
@@ -1003,16 +783,12 @@ element.classList.add("dragging");
 
 });
 
-
 element.addEventListener("dragend",function(){
 
 element.classList.remove("dragging");
 draggedFood=null;
 
 });
-
-
-/* MOBILE TOUCH */
 
 element.addEventListener("pointerdown",function(event){
 
@@ -1039,7 +815,6 @@ moveTouchClone(event);
 
 });
 
-
 element.addEventListener("pointermove",function(event){
 
 if(!touchClone||touchFood!==element)return;
@@ -1065,7 +840,6 @@ category.classList.add("over");
 
 });
 
-
 element.addEventListener("pointerup",function(event){
 
 if(!touchClone||touchFood!==element)return;
@@ -1090,7 +864,6 @@ finishTouchDrag();
 
 });
 
-
 element.addEventListener("pointercancel",function(){
 
 if(touchFood===element){
@@ -1099,14 +872,10 @@ finishTouchDrag();
 
 });
 
-
 document.getElementById("foodPool")
 .appendChild(element);
 
 }
-
-
-/* MOVE TOUCH CLONE */
 
 function moveTouchClone(event){
 
@@ -1119,9 +888,6 @@ touchClone.style.top=
 (event.clientY-touchClone.offsetHeight/2)+"px";
 
 }
-
-
-/* FINISH TOUCH DRAG */
 
 function finishTouchDrag(){
 
@@ -1144,9 +910,6 @@ category.classList.remove("over");
 
 }
 
-
-/* PC DROP */
-
 document.querySelectorAll(".category")
 .forEach(category=>{
 
@@ -1160,13 +923,11 @@ category.classList.add("over");
 
 });
 
-
 category.addEventListener("dragleave",function(){
 
 category.classList.remove("over");
 
 });
-
 
 category.addEventListener("drop",function(event){
 
@@ -1183,9 +944,6 @@ category
 });
 
 });
-
-
-/* CONTINUE */
 
 document.getElementById("continueButton")
 .addEventListener("click",function(){
@@ -1207,9 +965,6 @@ loadMeal();
 }
 
 });
-
-
-/* CHECK */
 
 document.getElementById("checkButton")
 .addEventListener("click",function(){
@@ -1235,13 +990,24 @@ const category=
 parent.parentElement.dataset.category;
 
 if(category===food.dataset.category){
+
 correct++;
+
+food.style.background="#e8f6ed";
+food.style.borderColor="#65b87b";
+food.style.color="#28643b";
+
+}else{
+
+food.style.background="#fdeaea";
+food.style.borderColor="#dfa0a0";
+food.style.color="#862e2e";
+
 }
 
 }
 
 });
-
 
 if(
 placed<meals[currentMeal].foods.length
@@ -1255,7 +1021,6 @@ showFeedback(
 return;
 
 }
-
 
 if(
 correct===meals[currentMeal].foods.length
@@ -1274,15 +1039,12 @@ showFeedback(
 
 showFeedback(
 "red",
-"Not quite. Try again. You can use a hint if you need one."
+"Not quite. Try again."
 );
 
 }
 
 });
-
-
-/* CORRECT */
 
 function correctAnswer(){
 
@@ -1300,16 +1062,11 @@ document.getElementById("mainCard")
 document.getElementById("checkButton")
 .style.display="none";
 
-document.getElementById("hintButton")
-.style.display="none";
-
-
 const nextProgress=
 ((currentMeal+1)/meals.length)*100;
 
 document.getElementById("progress")
 .style.width=nextProgress+"%";
-
 
 setTimeout(function(){
 
@@ -1332,31 +1089,6 @@ loadMeal();
 
 }
 
-
-/* HINT */
-
-document.getElementById("hintButton")
-.addEventListener("click",function(){
-
-const hints=meals[currentMeal].hints;
-
-if(hintNumber>=hints.length)return;
-
-const hint=
-document.getElementById("hint");
-
-hint.textContent=
-"Hint: "+hints[hintNumber];
-
-hint.style.display="block";
-
-hintNumber++;
-
-});
-
-
-/* FEEDBACK */
-
 function showFeedback(colour,message){
 
 const feedback=
@@ -1369,9 +1101,6 @@ feedback.textContent=message;
 
 }
 
-
-/* PROGRESS */
-
 function updateProgress(){
 
 const percentage=
@@ -1381,9 +1110,6 @@ document.getElementById("progress")
 .style.width=percentage+"%";
 
 }
-
-
-/* FINISH */
 
 function finishLesson(){
 
@@ -1397,7 +1123,6 @@ document.getElementById("complete")
 .style.display="flex";
 
 }
-
 
 loadMeal();
 
