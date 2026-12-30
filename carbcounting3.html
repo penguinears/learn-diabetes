@@ -1,13 +1,12 @@
-
 <!DOCTYPE html> 
 <html lang="en"> 
 <head> 
 <meta charset="UTF-8"> 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"> 
-<title>carbbby boi</title>
+<title>Carb Counting 3</title>
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
- 
+
 <style> 
 *{box-sizing:border-box} 
 html,body{margin:0;width:100%;height:100%;overflow:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%} 
@@ -28,106 +27,110 @@ input{font-size:16px!important}
 .feedback{display:none;margin:8px auto 0 auto;width:90%;min-height:60px;border-radius:8px;text-align:center;padding:8px;box-sizing:border-box} 
 .feedback.red{background:#fdeaea;color:#b00020} 
 .feedback.yellow{background:#fff5d8;color:#8a6d1b} 
-.feedback.green{background:#e8f6ed;color:#1b5e20} 
+.feedback.green{background:#e8f6ed;color:#1b5e20}
+
+.complete{height:100dvh;display:none;align-items:center;justify-content:center;background:#f7f5fb;padding:20px}
+.box{background:#fff;border:1px solid #ddd;border-radius:12px;padding:30px 20px;text-align:center;width:100%;max-width:500px}
+.box h1{color:#29233a;margin:0 0 12px}
+.box p{color:#666;margin:0 0 25px}
+.finalbtn{display:block;width:100%;max-width:280px;margin:10px auto;padding:13px 20px;border:0;border-radius:8px;background:#6c3fc5;color:#fff;font-weight:bold;font-size:16px;text-decoration:none}
+.finalbtn:hover{background:#51309b}
 </style> 
 </head> 
- 
+
 <body> 
- 
+
 <header class="top"> 
 <a class="back" href="../index.html">Back</a> 
 <div class="bar"><div class="progress" id="progress"></div></div> 
 </header> 
- 
+
 <main class="page" id="lesson"> 
 <div class="card" id="card"> 
- 
+
 <img class="img" id="img" style="display:none"> 
 <div class="instruction" id="instruction" style="display:none"></div> 
 <div class="pool" id="pool" style="display:none"></div> 
- 
+
 <div class="feedback" id="feedback"></div> 
- 
+
 </div> 
- 
+
 <div class="controls"> 
 <button class="mainbtn" id="continue">Continue</button> 
 <button class="mainbtn" id="check" style="display:none">Check</button> 
 </div> 
 </main> 
- 
+
 <section class="complete" id="complete" style="display:none"> 
-<div class="box"><h1>Lesson complete</h1><p>Great work!</p></div> 
+<div class="box">
+<h1>Level completed!</h1>
+<p>Great work. You have completed this level and practised calculating carbohydrate from food portions.</p>
+<a class="finalbtn" href="carbcounting5.html">Next lesson</a>
+<a class="finalbtn" href="../index.html">Back to home</a>
+</div>
 </section> 
- 
+
 <script> 
- 
+
 let cookiesOnPlate = []; 
- 
+
 const lessons = [ 
- 
-/* COOKIE PLACING */ 
+
 { 
 type:"cookies", 
 image:"carbcount3/22.jpg", 
 instruction:"Drag cookies onto the plate. Each cookie is 18g carbs.", 
 cookieImg:"carbcount3/cookie.png" 
 }, 
- 
-/* COOKIE CALC — cookies × 18 */ 
+
 { 
 type:"calc", 
 image:"carbcount3/23.jpg", 
 instruction:"How many carbs are on the plate?", 
 answer:null 
 }, 
- 
-/* FIXED CALC — 64.5 */ 
+
 { 
 type:"calc", 
 image:"carbcount3/24.jpg", 
 instruction:"Enter the total carbs.", 
 answer:64.5 
 }, 
- 
-/* HINT SLIDE — 26.jpg */ 
+
 { 
 type:"tip", 
 image:"carbcount3/26.jpg", 
 instruction:"Hint: Look closely at the example." 
 }, 
- 
-/* FINAL CALC — 3.5 */ 
+
 { 
 type:"calc", 
 image:"carbcount3/27.jpg", 
 instruction:"Final question: enter the carbs.", 
 answer:3.5 
 } 
- 
+
 ]; 
- 
+
 let n = 0, dragged = null, locked = false; 
- 
+
 const $ = id => document.getElementById(id); 
- 
+
 function loadCookies(x){ 
 $("img").src = x.image; 
 $("img").style.display = "block"; 
 $("instruction").textContent = x.instruction; 
 $("instruction").style.display = "block"; 
- 
+
 $("pool").style.display = "flex"; 
 $("check").style.display = "none"; 
 $("continue").style.display = "block"; 
- 
+
 $("pool").innerHTML = ""; 
- 
-/* DO NOT CLEAR cookiesOnPlate HERE.
-   This keeps the cookies for the first calculation slide. */ 
- 
+
 spawnCookie(); 
- 
+
 function spawnCookie(){ 
 let c = document.createElement("img"); 
 c.src = x.cookieImg; 
@@ -137,51 +140,51 @@ c.style.objectFit = "contain";
 c.style.userSelect = "none"; 
 c.style.touchAction = "none"; 
 c.draggable = false; 
- 
+
 c.ondragstart = () => dragged = c; 
 c.ondragend = () => dragged = null; 
- 
+
 let startX = 0; 
 let startY = 0; 
 let moving = false; 
- 
+
 c.addEventListener("pointerdown", e => { 
 if(locked) return; 
- 
+
 e.preventDefault(); 
 c.setPointerCapture(e.pointerId); 
- 
+
 dragged = c; 
 moving = true; 
 startX = e.clientX; 
 startY = e.clientY; 
- 
+
 c.style.cursor = "grabbing"; 
 }); 
- 
+
 c.addEventListener("pointermove", e => { 
 if(!moving || dragged !== c) return; 
 e.preventDefault(); 
 }); 
- 
+
 c.addEventListener("pointerup", e => { 
 if(!moving || dragged !== c) return; 
- 
+
 e.preventDefault(); 
 moving = false; 
 c.style.cursor = "grab"; 
- 
+
 let rect = $("card").getBoundingClientRect(); 
 let xPos = e.clientX - rect.left; 
 let yPos = e.clientY - rect.top; 
- 
+
 if( 
 e.clientX >= rect.left && 
 e.clientX <= rect.right && 
 e.clientY >= rect.top && 
 e.clientY <= rect.bottom 
 ){ 
- 
+
 let placed = document.createElement("img"); 
 placed.src = dragged.src; 
 placed.style.width = "80px"; 
@@ -192,34 +195,34 @@ placed.style.left = Math.max(0,Math.min(xPos - 40,rect.width - 80)) + "px";
 placed.style.top = Math.max(0,Math.min(yPos - 40,rect.height - 80)) + "px"; 
 placed.style.pointerEvents = "none"; 
 placed.style.userSelect = "none"; 
- 
+
 cookiesOnPlate.push(placed); 
 $("card").appendChild(placed); 
- 
+
 spawnCookie(); 
 } 
- 
+
 dragged = null; 
 }); 
- 
+
 c.addEventListener("pointercancel", () => { 
 moving = false; 
 dragged = null; 
 c.style.cursor = "grab"; 
 }); 
- 
+
 $("pool").appendChild(c); 
 } 
- 
+
 $("card").ondragover = e => e.preventDefault(); 
- 
+
 $("card").ondrop = e => { 
 if(!dragged) return; 
- 
+
 let rect = $("card").getBoundingClientRect(); 
 let xPos = e.clientX - rect.left; 
 let yPos = e.clientY - rect.top; 
- 
+
 let placed = document.createElement("img"); 
 placed.src = dragged.src; 
 placed.style.width = "80px"; 
@@ -230,27 +233,27 @@ placed.style.left = Math.max(0,Math.min(xPos - 40,rect.width - 80)) + "px";
 placed.style.top = Math.max(0,Math.min(yPos - 40,rect.height - 80)) + "px"; 
 placed.style.pointerEvents = "none"; 
 placed.style.userSelect = "none"; 
- 
+
 cookiesOnPlate.push(placed); 
 $("card").appendChild(placed); 
- 
+
 spawnCookie(); 
 dragged = null; 
 }; 
 } 
- 
+
 function loadCalc(x){ 
 $("img").src = x.image; 
 $("img").style.display = "block"; 
 $("instruction").textContent = x.instruction; 
 $("instruction").style.display = "block"; 
- 
+
 $("pool").style.display = "none"; 
 $("continue").style.display = "none"; 
 $("check").style.display = "block"; 
- 
+
 $("card").querySelectorAll("input").forEach(i => i.remove()); 
- 
+
 let box = document.createElement("input"); 
 box.type = "number"; 
 box.step = "0.1"; 
@@ -259,69 +262,67 @@ box.style.width = "90%";
 box.style.margin = "10px auto 4px auto"; 
 box.style.display = "block"; 
 box.id = "answerBox"; 
- 
+
 $("card").appendChild(box); 
- 
-/* KEEP COOKIES ONLY ON THE FIRST CALCULATION SLIDE */ 
+
 if(n === 1){ 
 cookiesOnPlate.forEach(c => $("card").appendChild(c)); 
 } 
 } 
- 
+
 function loadTip(x){ 
 $("img").src = x.image; 
 $("img").style.display = "block"; 
 $("instruction").textContent = x.instruction; 
 $("instruction").style.display = "block"; 
- 
+
 $("pool").style.display = "none"; 
 $("check").style.display = "none"; 
 $("continue").style.display = "block"; 
 } 
- 
+
 function load(){ 
 locked = false; 
 $("feedback").style.display = "none"; 
 $("feedback").className = "feedback"; 
 $("feedback").textContent = ""; 
- 
+
 $("card").querySelectorAll("input").forEach(i => i.remove()); 
- 
+
 $("progress").style.width = n / lessons.length * 100 + "%"; 
- 
+
 let x = lessons[n]; 
- 
+
 if(x.type === "cookies"){ loadCookies(x); return; } 
 if(x.type === "calc"){ loadCalc(x); return; } 
 if(x.type === "tip"){ loadTip(x); return; } 
 } 
- 
+
 $("continue").onclick = () => { 
 if(locked) return; 
- 
+
 n++; 
- 
+
 if(n >= lessons.length){ 
 finish(); 
 return; 
 } 
- 
+
 load(); 
 }; 
- 
+
 $("check").onclick = () => { 
 let x = lessons[n]; 
 let box = $("answerBox"); 
 if (!box) return; 
- 
+
 let val = parseFloat(box.value); 
- 
+
 if (isNaN(val)) { 
 showFeedback("yellow","Enter a number."); 
 return; 
 } 
- 
-/* FIRST CALC — cookies × 18 */ 
+
 if (n === 1) { 
 let expected = cookiesOnPlate.length * 18; 
 if (Math.abs(val - expected) < 0.01) { 
@@ -331,54 +332,51 @@ showFeedback("red","Not right. Try again.");
 } 
 return; 
 } 
- 
-/* OTHER CALC QUESTIONS — fixed answers */ 
+
 if (Math.abs(val - x.answer) < 0.01) { 
 correctAdvance(); 
 } else { 
 showFeedback("red","Not right. Try again."); 
 } 
 }; 
- 
+
 function correctAdvance(){ 
 locked = true; 
 showFeedback("green","Correct!"); 
 setTimeout(() => { 
- 
-/* REMOVE COOKIES AFTER THE FIRST CALCULATION */ 
+
 if(n === 1){ 
 cookiesOnPlate.forEach(c => c.remove()); 
 cookiesOnPlate = []; 
 } 
- 
+
 n++; 
- 
+
 if(n >= lessons.length){ 
 finish(); 
 return; 
 } 
- 
+
 load(); 
 }, 600); 
 } 
- 
+
 function showFeedback(type,text){ 
 $("feedback").className = "feedback " + type; 
 $("feedback").textContent = text; 
 $("feedback").style.display = "block"; 
 } 
- 
+
 function finish(){ 
 $("lesson").style.display = "none"; 
 $("complete").style.display = "flex"; 
 $("progress").style.width = "100%"; 
 } 
- 
+
 load(); 
- 
+
 </script> 
 <script src="calculator.js"></script>
 
 </body> 
 </html>
-
